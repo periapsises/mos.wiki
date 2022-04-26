@@ -72,6 +72,30 @@ The leaf's name will be the token type and it's value the one the token held.
 
 ---
 
+## Tree Metamethods
+
+When generating an AST, some helper methods are in place to ensure everything is setup properly and also make it easier.  
+
+### Attaching nodes
+
+```lua
+node:attach( child )
+```
+
+To set the child of a `Node`, you can use this method to properly attach a node as well as set inner variables like the line and character of the parent node.  
+The given child then becomes the node's value.
+
+### Appending to lists
+
+```lua
+list:append( child )
+```
+
+The `List` variant of `node:attach()`.  
+This appends a child node to a list. The first child attached becomes the reference node, it's line and character copied onto the list.
+
+---
+
 ## Standards
 
 - The node argument passed to the visitor functions *should always* be **visitable**.
