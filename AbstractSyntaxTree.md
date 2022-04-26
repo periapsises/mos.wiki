@@ -70,6 +70,8 @@ It's goal is simply to parse the token into something more useful to the AST.
 
 The leaf's name will be the token type and it's value the one the token held.
 
+---
+
 ## Standards
 
 - The node argument passed to the visitor functions *should always* be **visitable**.
