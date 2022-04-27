@@ -24,11 +24,11 @@ local node = Tree.Node( name )
 The most basic node of all.  
 It holds a name and a single value consisting of any other node type available.
 
-It's name is used when traversing the tree using the `NodeVisitor`.  
+Its name is used when traversing the tree using the `NodeVisitor`.  
 When visiting a node, the visitor will look for a function called `:visitName()`.  
 For example, a node named `Number` would use a function called `:visitNumber()`.
 
-When visiting a node, it's value will be given as an argument to that function so it can be visited with ease.
+When visiting a node, its value will be given as an argument to that function so it can be visited with ease.
 
 ### List
 
@@ -66,9 +66,9 @@ local leaf = Tree.Leaf( token )
 ```
 
 A leaf is only a replacement for a `Token`.  
-It's goal is simply to parse the token into something more useful to the AST.
+Its goal is simply to parse the token into something more useful to the AST.
 
-The leaf's name will be the token type and it's value the one the token held.
+The leaf's name will be the token type and its value the one the token held.
 
 ---
 
@@ -92,11 +92,11 @@ list:append( child )
 ```
 
 The `List` variant of `node:attach()`.  
-This appends a child node to a list. The first child attached becomes the reference node, it's line and character copied onto the list.
+This appends a child node to a list. The first child attached becomes the reference node, its line and character copied onto the list.
 
 ---
 
 ## Standards
 
 - The node argument passed to the visitor functions *should always* be **visitable**.
-- Leaves, when visited, *will always* return it's `value` followed by any other varargs returned from the visitor function.
+- Leaves, when visited, *will always* return its `value` followed by any other varargs returned from the visitor function.
